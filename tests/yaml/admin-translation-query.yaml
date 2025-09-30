@@ -1,0 +1,21 @@
+target:
+  url: https://test-indo-admin.fintopia.tech/globalization/translate
+  + bridgeMode: newTabWithUrl
+  + closeNewTabsAfterDisconnect: true
+
+tasks:
+  - name: login chidori
+    flow:
+      - ai: if redirected to https://chidori-admin-test.yangqianguan.com/, then try to login
+      - ai: click the user icon button, proceed if the username and password fields displayed
+      - ai: input the username with testakun123@fintopia.tech and password with 1qaz@WSX
+      - ai: click the login button and wait until it successfully redirect to the blog page
+      - aiAssert: verify it load successfully
+  - name: check the imported translation
+    flow:
+      - ai: wait until the translation query page is displayed
+      - ai: select language dropdown with Indonesia and input the source language with 是否可用 in the keywords (关键字) field then click query button
+      - ai: wait until it doesn't show the progress bar and finished loading;
+
+      - aiAssert: verify the imported translation '是否可用' is in source language (源语言) list
+      - aiAssert: verify the imported translation 'Ketersediaan' is in target language (目标语言) list

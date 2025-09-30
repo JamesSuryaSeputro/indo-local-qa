@@ -1,0 +1,28 @@
+target:
+  url: https://test-indo-admin.fintopia.tech/globalization/translate-source
+  + bridgeMode: newTabWithUrl
+  + closeNewTabsAfterDisconnect: true
+
+tasks:
+  - name: login chidori
+    flow:
+      - ai: if redirected to https://chidori-admin-test.yangqianguan.com/, then try to login
+      - ai: click the user icon button, proceed if the username and password fields displayed
+      - ai: input the username with testakun123@fintopia.tech and password with 1qaz@WSX
+      - ai: click the login button and wait until it successfully redirect to the blog page
+      - aiAssert: verify it load successfully
+  - name: import single translation source
+    flow:
+      - ai: click the 'add text in source language' button
+      - ai: input the source language (是否可用) field with 是否可用
+      - ai: click dropdown with 单选 as the hint then choose the first item (toCustomer) from projects (所属项目) dropdown
+      - ai: input indonesian language (印尼语) field with Ketersediaan
+      - ai: input english language (英语) field with Availability
+      - ai: if the confirm button (确定) is not visible, use the scroll bar in the right to view the confirm button
+      - ai: scroll down until the confirm button (确定) is visible then click it
+      - ai: if a overwrite (覆盖) popup is appeared, click import (翻译源导入)
+      - ai: after the modal is closed, input the source language in keyword or 关键字 field then click query (查询) button
+      - aiAssert: check inside the source language (源语言) column, it should contains the source language that have been added previously
+
+
+

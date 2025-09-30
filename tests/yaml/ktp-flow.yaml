@@ -1,0 +1,34 @@
+version: "0.1"
+name: "KTP Flow (Post-Login)"
+env:
+  TEST_PHONE: ${TEST_PHONE}
+  TEST_OTP: ${TEST_OTP}
+  APP_API_BASE_URL: ${APP_API_BASE_URL}
+android:
+  autodetect: true
+  actionContext: |
+    If any permission, location, user agreement, or notification popup shows up,
+    choose allow/agree/confirm. Prefer simple taps and keyboard input.
+tasks:
+  - flow: ktp-flow
+    aiAction: "Open the app named 'Easycash Test'."
+  - flow: ktp-flow
+    aiAction: "If a permission or privacy dialog is visible, tap Allow/Agree/OK/Confirm. If a close (X) icon is visible on any interstitial, tap it to dismiss."
+  - flow: ktp-flow
+    aiAction: "If a Login button is visible anywhere, perform login using ${TEST_PHONE} and ${TEST_OTP}."
+  - flow: ktp-flow
+    aiAction: "Open the Me tab (profile) via bottom navigation."
+  - flow: ktp-flow
+    aiAssert: "A phone number is visible near the top of the Me tab (indicating logged-in)."
+  - flow: ktp-flow
+    note: "Optional: Use API to upload KTP information and image for the logged-in user. (This step mirrors TS helper uploadIdInfoViaApi/uploadKtpImageViaApi.)"
+  - flow: ktp-flow
+    aiAction: "Open the Home tab via bottom navigation."
+  - flow: ktp-flow
+    aiAction: "Find and tap the large green button labeled 'Cek Limit' or 'Check Limit'."
+  - flow: ktp-flow
+    aiWaitFor: "Face verification page (selfie instructions or capture) is displayed"
+  - flow: ktp-flow
+    aiAssert: "We have navigated to the face verification page"
+  - flow: ktp-flow
+    note: "End of KTP flow stage; continue into Face verification per product design."

@@ -1,0 +1,30 @@
+version: "0.1"
+name: "Face API + App Verification"
+env:
+  TEST_PHONE: ${TEST_PHONE}
+  TEST_OTP: ${TEST_OTP}
+  APP_API_BASE_URL: ${APP_API_BASE_URL}
+android:
+  autodetect: true
+  actionContext: |
+    If any permission, location, user agreement, or notification popup shows up,
+    choose allow/agree/confirm. Prefer closing interstitials. Prefer simple taps and keyboard input.
+tasks:
+  - flow: face-api
+    aiAction: "Ensure we are not stuck on a Face verification screen; if visible, press back."
+  - flow: face-api
+    aiAction: "Open the Me tab in the bottom navigation. If not logged in, log in using ${TEST_PHONE} / ${TEST_OTP}."
+  - flow: face-api
+    aiAssert: "The Me tab shows a phone number at the top."
+  - flow: face-api
+    note: "Optional: Obtain API user token via registerOrLogin using ${TEST_PHONE} / ${TEST_OTP}."
+  - flow: face-api
+    note: "Optional: Upload liveness info via API /api/loan/uploadLivingInfo (payload controlled by env like LIVING_DELTA)."
+  - flow: face-api
+    aiAction: "Open the Home tab in the bottom navigation."
+  - flow: face-api
+    aiAction: "Tap the 'Check limit' or 'Cek limit' button to proceed."
+  - flow: face-api
+    aiAction: "If the app logged out after API, log in again, then retry the 'Check limit' action."
+  - flow: face-api
+    aiAssert: "We are not blocked by the Face verification page after API call (or the page progresses forward)."

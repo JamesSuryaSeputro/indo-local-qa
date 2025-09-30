@@ -1,0 +1,50 @@
+version: "0.1"
+name: "Registration/Login Flow"
+env:
+  TEST_PHONE: ${TEST_PHONE}
+  TEST_OTP: ${TEST_OTP}
+android:
+  # Auto-select first connected device (emulator-5554, etc.)
+  autodetect: true
+  actionContext: |
+    If any permission, location, user agreement, or notification popup shows up,
+    choose allow/agree/confirm. Prefer simple taps and keyboard input.
+tasks:
+  - flow: registration-login
+    aiAction: "Go to the Android home screen."
+  - flow: registration-login
+    aiAction: "Open the app named 'Easycash Test'."
+  - flow: registration-login
+    aiAction: "If a permission or privacy dialog is visible, tap Allow/Agree/OK/Confirm. If a close (X) icon is visible on any interstitial, tap it to dismiss."
+  - flow: registration-login
+    aiAction: "Open the Me tab (profile) via bottom navigation."
+  - flow: registration-login
+    aiAction: "If a phone number is visible at the top, find and tap the Logout button, then confirm logout in the dialog."
+  - flow: registration-login
+    aiAction: "Open the login or register screen in the app."
+  - flow: registration-login
+    aiWaitFor: "Registration/login interface is displayed"
+  - flow: registration-login
+    aiAction: "Tap 'Register' or 'Get code login' to open the phone number input page."
+  - flow: registration-login
+    aiAssert: "Phone number input page is successfully loaded"
+  - flow: registration-login
+    aiAction: "Tap the phone number input field to focus."
+  - flow: registration-login
+    aiAction: "Clear any prefilled text so the field is empty."
+  - flow: registration-login
+    aiAction: "Type the phone number: ${TEST_PHONE}"
+  - flow: registration-login
+    aiAction: "Tick required agreements checkboxes if present."
+  - flow: registration-login
+    aiAction: "Tap the Next/Continue button to request OTP."
+  - flow: registration-login
+    aiWaitFor: "Verification code input page is displayed"
+  - flow: registration-login
+    aiAction: "Tap the OTP/SMS code input area to focus the code entry."
+  - flow: registration-login
+    aiAction: "Type the OTP code: ${TEST_OTP} and submit."
+  - flow: registration-login
+    aiAction: "Open the Me tab (profile) via bottom navigation."
+  - flow: registration-login
+    aiAssert: "Phone number is displayed at the top of the screen"
